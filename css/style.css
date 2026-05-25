@@ -1,0 +1,46 @@
+body { /* Font, and maximum width of text*/
+    font-family: Inter, sans-serif;
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+    
+}
+
+h1,h2,h3 { /* Center the heading text */
+    text-align: center;
+}
+
+.headshot { /* Styling the uploaded picture, giving it size and rounded corners */
+    width:200px;
+    display: block;
+    border-radius: 10px;
+    float: left;
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+.summary { /* properties for the first paragraph */
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+}
+
+.hobbies { /* Created this property to ensure that the text in this section would be completely
+    below the image that is in the first paragraph. */
+    clear: left;
+}
+
+.podium-finishers { /* Properties for the table */
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    border: 1px solid #000000;
+    padding: 10px;
+    text-align: center;
+}
+
+footer { /* Used to center the footer */
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+}
