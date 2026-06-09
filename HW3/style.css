@@ -1,0 +1,271 @@
+/*
+Name: Arseniy Ohorilko
+Date Created: 6/8/2026
+Description: This is the CSS stylesheet for the multiplication table. The design of the table features a blue and 
+yellow color scheme, inspired by the Ukrainian flag. The top of the table displays the dimension of the table and also 
+displays the total amound of cells generated. The design of the table is scrollable so that all parts can be viewed that 
+aren't immediately displayed.
+
+HW3: Javascript
+Contact: arseniy_ohorilko@student.uml.edu
+*/
+
+/* root variables*/
+
+:root {
+    --axis-bg: #005BBB; /* will be used for the background of the axes in the generated table */
+    --axis-text: #FFFFFF; /* white text for on blue axes */
+    --cell-bg: #FFDD00; /* yellow background for the interior cells */
+    --cell-text: #1a1a1a; /* darker text on the yellow*/
+
+    --page-bg: #f4f6fb; /* off-white background on page */
+    --card-bg: #ffffff; /* white background on the cards */
+    --border: #d0d8e8;
+    --accent: #005BBB;
+    --error-bg: #fff0f0;
+    --error-border: #e05252;
+    --error-text: #b91c1c;
+    --font-main: 'Arial', sans-serif;
+    --radius: 10px;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--page-bg);
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header section */
+header {
+    text-align: center;
+    padding: 10px 5px 8px;
+}
+
+header h1 {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+header .subtitle {
+    margin-top: 4px;
+}
+
+/* main */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* form section */
+
+.form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem 2.25rem;
+}
+
+.form-card h2 {
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.form-hint {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 1.4rem;
+}
+
+.form-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input {
+    padding: 0.55rem .8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fafcff;
+    width: 20%;
+    align-items: center;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 91, 187, 0.12);
+}
+
+/* error on input */
+.form-group input.input-error {
+    border-color: var(--error-border);
+    background: #fff8f8;
+}
+
+/* generate button */
+#generate-btn {
+    display: inline-block;
+    background: var(--axis-bg);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 0.7rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.18s, transform 0.1s;
+}
+
+#generate-btn:hover {
+    background: #0047a3;
+}
+
+#generate-btn:active {
+    transform: scale(0.97);
+}
+
+/* error box */
+.error-box {
+    background: var(--error-bg);
+    border: 1.5px solid var(--error-border);
+    color: var(--error-text);
+    border-radius: 7px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.error-box ul {
+    padding-left: 1.2rem;
+    margin-top: 0.3rem;
+}
+
+/* table section */
+.table-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.75rem 2rem;
+}
+
+.table-title {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+/* making the table scrollable */
+.table-wrapper {
+    overflow: auto;
+    max-height: 60vh;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    position: relative;
+}
+
+/* generated table */
+#table-container table {
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 0.9rem;
+    min-width: 100%;
+}
+
+#table-container td,
+#table-container th {
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    min-width: 52px;
+}
+
+/* axis cells */
+#table-container th {
+    background-color: var(--axis-bg);
+    color: var(--axis-text);
+    font-weight: 700;
+}
+
+/* sticky top row */
+#table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+/* sticky left column */
+#table-container tbody td:first-child {
+    background-color: var(--axis-bg);
+    color: var(--axis-text);
+    font-weight: 700;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+/* top left corner cell */
+#table-container thead th:first-child {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 4;
+}
+
+/* interior cells */
+#table-container tbody td:not(:first-child) {
+    background-color: var(--cell-bg);
+    color: var(--cell-text);
+}
+
+/* highlight */
+#table-container tbody td:not(:first-child):hover {
+    background-color: #d0b627;
+    cursor: default;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 8px 1px;
+}

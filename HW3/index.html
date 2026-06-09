@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+Name: Arseniy Ohorilko
+Date Created: 6/8/2026
+Description: This is a simple web application that generates a dynamic multiplication table based on user input.
+
+HW3: Javascript
+Contact: arseniy_ohorilko@student.uml.edu
+-->
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Multiplication Table</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>Dynamic Multiplication Table</h1>
+        <p class="subtitle">Enter your ranges below and generate the table</p>
+    </header>
+
+    <main>
+        <!-- input goes here -->
+        <section class="form-section">
+            <div class="form-card">
+                <h2>Table Parameters</h2>
+                <p class="form-hint">Enter integer values to generate table.</p>
+
+                <!-- error display -->
+                <div id="error-box" class="error-box" hidden></div>
+
+                <div class="form-list">
+                    <div class="form-group">
+                        <label for="col-min">Minimum Column Value</label>
+                        <input type="number" id="col-min" placeholder="e.g. 1" />
+                    </div>
+                    <div class="form-group">
+                        <label for="col-max">Maximum Column Value</label>
+                        <input type="number" id="col-max" placeholder="e.g. 10" />
+                    </div>
+                    <div class="form-group">
+                        <label for="row-min">Minimum Row Value</label>
+                        <input type="number" id="row-min" placeholder="e.g. 1" />
+                    </div>
+                    <div class="form-group">
+                        <label for="row-max">Maximum Row Value</label>
+                        <input type="number" id="row-max" placeholder="e.g. 10" />
+                    </div>
+                </div>
+
+                <button id="generate-btn" onclick="generateTable()">Generate Table</button>
+            </div>
+        </section>
+
+        <!-- generated table -->
+        <section class="table-section" id="table-section" hidden>
+            <h2 id="table-title" class="table-title"></h2>
+            <div class="table-wrapper">
+                <div id="table-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Arseniy Ohorilko</p>
+    </footer>
+    <script src="javascript.js"></script>
+</body>
+
+</html>
